@@ -10,7 +10,6 @@ Use `ping` to isolate why some PCs cannot reach a website, even though every PC 
 
 A small business owner learns that some users cannot access a website. All PCs are configured with static IP addressing. The web server is `www.cisco.pka`.
 
-![Topology](screenshots/01-topology.png)
 
 ---
 
@@ -31,8 +30,6 @@ The lab follows a simple, repeatable approach:
 ### Part 1: Verify connectivity
 On every PC: **Desktop → Web Browser**, enter `www.cisco.pka`. Allow up to a minute after opening the file, because devices need time to boot. Note which PCs fail to load the page.
 
-![Web browser tests](screenshots/02-browser-tests.png)
-
 ### Part 2: Ping the web server by name from a failing PC
 ```
 C:\> ping www.cisco.pka
@@ -51,7 +48,6 @@ C:\> ping <web server IP address>
 ```
 A reply means the PC can reach the server by IP address but not by name. This points to a **DNS configuration problem on the PC**, not a connectivity problem.
 
-![Ping by name versus by IP](screenshots/03-ping-comparison.png)
 
 ### Part 5: Compare the DNS server information
 ```
@@ -64,7 +60,6 @@ Run it on a working PC and on a failing PC, and compare the **DNS Servers** entr
 2. Set the **DNS Server** to the same address the working PCs use.
 3. Open `www.cisco.pka` in the browser to confirm the page loads.
 
-![Page loads after the fix](screenshots/04-fixed.png)
 
 ---
 
@@ -92,19 +87,6 @@ Run it on a working PC and on a failing PC, and compare the **DNS Servers** entr
 - A PC needs a correct DNS server address to translate domain names, even when everything else is configured properly
 - `ipconfig /all` allows a quick comparison between a failing and a working host
 - A structured method (test, compare, isolate, fix, verify) saves time when troubleshooting
-
-## Files
-
-```
-.
-├── README.md
-├── use-ping-command.pka    # Packet Tracer activity file
-└── screenshots/
-    ├── 01-topology.png
-    ├── 02-browser-tests.png
-    ├── 03-ping-comparison.png
-    └── 04-fixed.png
-```
 
 ## Source
 
